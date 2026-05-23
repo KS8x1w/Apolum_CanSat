@@ -73,7 +73,7 @@ Measures:
 
 ```bash
 git clone https://github.com/KS8x1w/Apolum_CanSat
-cd Proyecto-GitHub
+cd Apolum_CanSat
 ```
 
 ---
