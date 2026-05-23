@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS cansat (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    altitud FLOAT,
+    temperatura FLOAT,
+    presion FLOAT,
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

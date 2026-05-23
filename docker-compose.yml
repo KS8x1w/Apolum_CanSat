@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+
+  db:
+    image: mariadb:11
+    container_name: cansat_db
+    restart: always
+    env_file:
+      - .env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: mi_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  api:
+    build: ./api
+    container_name: cansat_api
+    restart: always
+    depends_on:
+      - db
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: cansat_ngrok
+    restart: always
+    depends_on:
+      - api
+    command: http api:8000
+    env_file:
+      - .env
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_TOKEN}
+    ports:
+      - "4040:4040"
+
+volumes:
+  db_data:
