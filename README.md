@@ -72,7 +72,7 @@ Measures:
 ### 1. Clone repository
 
 ```bash
-git clone <REPO_URL>
+git clone https://github.com/KS8x1w/Apolum_CanSat
 cd Proyecto-GitHub
 ```
 
@@ -188,4 +188,4 @@ Features:
 
 > **Kristian Svetoslavov Sekulov - </KS8>**
 
-📸 **Instagram**: https://www.instagram.com/_kristian.sekulov\_
+📸 **Instagram**: https://www.instagram.com/_kristian.sekulov_/
